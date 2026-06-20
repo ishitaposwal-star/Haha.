@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>happy birthday, sidd! 🎉</title>
+    <style>
+        :root {
+            --pastel-pink: #ffb7b2;
+            --pastel-yellow: #ffdac1;
+            --pastel-green: #e2f0cb;
+            --pastel-blue: #b5ead7;
+            --pastel-purple: #c7ceea;
+            --dark-text: #5d5179;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Marker Felt', sans-serif;
+            background: linear-gradient(135deg, #fff0f5, #e6e6fa);
+            color: var(--dark-text);
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        /* Floating sparkles styling */
+        .sparkle-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        header {
+            background-color: white;
+            padding: 3rem 1rem;
+            margin-bottom: 2rem;
+            border-bottom-left-radius: 50px;
+            border-bottom-right-radius: 50px;
+            box-shadow: 0 8px 24px rgba(255, 183, 178, 0.4);
+        }
+
+        h1 {
+            color: #ff6b81;
+            font-size: 2.8rem;
+            margin: 0;
+            text-shadow: 2px 2px #ffe4e1;
+            animation: bounce 2s infinite;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 0 1.5rem 4rem 1.5rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 30px;
+            padding: 2.5rem 1.5rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 12px 30px rgba(93, 81, 121, 0.08);
+            border: 4px solid #fff;
+            position: relative;
+        }
+
+        /* Cute Borders */
+        .card::before {
+            content: '✨';
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            font-size: 1.5rem;
+        }
+
+        h2 {
+            color: #ff8b94;
+            font-size: 1.8rem;
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Part 1: Memories Photo */
+        .photo-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        .photo-frame {
+            border: 12px solid white;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-radius: 20px;
+            max-width: 100%;
+            height: auto;
+            transform: rotate(-1deg);
+            transition: transform 0.3s ease;
+        }
+
+        .photo-frame:hover {
+            transform: rotate(1deg) scale(1.02);
+        }
+
+        /* Part 2: Music Playlist */
+        .playlist {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            align-items: center;
+            margin-top: 1rem;
+        }
+
+        .track-card {
+            background: var(--pastel-yellow);
+            padding: 1rem;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: inset 0 -4px 0 rgba(0,0,0,0.05);
+        }
+
+        .track-title {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+            color: #7d6b9d;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        audio {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        /* Part 3: Games Area */
+        .game-wrapper {
+            background: #fff9f9;
+            border: 3px dashed var(--pastel-pink);
+            border-radius: 20px;
+            padding: 1rem;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        /* Game 1: Catch Cupcakes */
+        #cupcake-canvas {
+            background: #eaf6ff;
+            border-radius: 15px;
+            display: block;
+            margin: 0 auto;
+            max-width: 100%;
+            cursor: none;
+        }
+
+        /* Game 2: Whack-a-Cat */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            max-width: 300px;
+            margin: 0 auto;
+        }
+
+        .hole {
+            background: #dcd6f7;
+            height: 90px;
+            border-radius: 50%;
+            position: relative;
+            overflow: hidden;
+            border: 3px solid white;
+            box-shadow: inset 0 8px 0 rgba(0,0,0,0.1);
+        }
+
+        .kitty {
+            font-size: 2.5rem;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            line-height: 90px;
+            top: 100%;
+            cursor: pointer;
+            transition: top 0.1s ease;
+            user-select: none;
+        }
+
+        .kitty.up {
+            top: 0;
+        }
+
+        .score-board {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #ff6b81;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Part 4: Heartfelt Letter */
+        .letter-paper {
+            background: #fffdf6;
+            border: 2px dashed #ebdcb9;
+            border-radius: 20px;
+            padding: 2rem 1.5rem;
+            text-align: left;
+            line-height: 1.8;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.05rem;
+            position: relative;
+        }
+
+        .letter-paper::after {
+            content: '🌸';
+            position: absolute;
+            bottom: 15px;
+            right: 20px;
+            font-size: 1.5rem;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sparkle-bg" id="sparkles"></div>
+
+    <header>
+        <h1>✨happy birthday, sidd! ✨</h1>
+        <p style="margin: 0.5rem 0 0 0; font-size: 1.2rem; color: #a18cd1;">welcome to your secret birthday wonderland!</p>
+    </header>
+
+    <div class="container">
+
+        <!-- PART 1: PHOTO -->
+        <div class="card" style="background: var(--pastel-pink);">
+            <h2>our sweetest edited photo 📸</h2>
+            <div class="photo-container">
+                <!-- Using your exact requested filename -->
+                <img src="siddkeng.jpg" alt="Cuties" class="photo-frame">
+            </div>
+            <p style="margin-top: 1rem; color: white; font-weight: bold; text-shadow: 1px 1px rgba(0,0,0,0.1);">Sid & ishu - always together</p>
+        </div>
+
+        <!-- PART 2: MUSIC -->
+        <div class="card">
+            <h2>🎵 some of our favourite and relateable songs in jukebox🎵</h2>
+            <p style="font-size: 0.9rem; margin-top: -1rem;">hit play to listen to your tracks while you explore!</p>
+            <div class="playlist">
+                <!-- Track 1 -->
+                <div class="track-card" style="background-color: var(--pastel-yellow)">
+                    <span class="track-title">🎵 meri_zindagi_hai_tu</span>
+                    <audio controls src="fav.mp3"></audio>
+                </div>
+                <!-- Track 2 -->
+                <div class="track-card" style="background-color: var(--pastel-green)">
+                    <span class="track-title">🎵banjaara</span>
+                    <audio controls src="banjara.mp3"></audio>
+                </div>
+                <!-- Track 3 -->
+                <div class="track-card" style="background-color: var(--pastel-purple)">
+                    <span class="track-title">🎵 rabb_ne_banaiyan_jodiya</span>
+                    <audio controls src="rabb.mp3"></audio>
+                </div>
+            </div>
+        </div>
+
+        <!-- PART 3: GAMES (GAME 1) -->
+        <div class="card">
+            <h2>🍰 Game 1: catch the birthday treats! 🍰</h2>
+            <div class="score-board">Score: <span id="game1-score">0</span></div>
+            <div class="game-wrapper">
+                <canvas id="cupcake-canvas" width="400" height="250"></canvas>
+            </div>
+            <p style="font-size: 0.85rem; color: #888; margin: 0;">move your finger left/right across the box to catch items in your basket! 🧺</p>
+        </div>
+
+        <!-- PART 3: GAMES (GAME 2) -->
+        <div class="card">
+            <h2>🐱 Game 2: whack-a-kitty cat! 🐱</h2>
+            <div class="score-board">Boops: <span id="game2-score">0</span></div>
+            <div class="game-wrapper" style="background-color: #fffdec;">
+                <div class="grid-container">
+                    <div class="hole"><div class="kitty">🐱</div></div>
+                    <div class="hole"><div class="kitty">😸</div></div>
+                    <div class="hole"><div class="kitty">😹</div></div>
+                    <div class="hole"><div class="kitty">😻</div></div>
+                    <div class="hole"><div class="kitty">😽</div></div>
+                    <div class="hole"><div class="kitty">🐈</div></div>
+                </div>
+            </div>
+            <button onclick="startCatGame()" style="background: #ff8b94; color: white; border: none; padding: 0.6rem 1.5rem; border-radius: 20px; font-weight: bold; cursor: pointer; font-family: inherit;">start bopping cats!</button>
+        </div>
+
+        <!-- PART 4: LETTER -->
+        <div class="card" style="background: var(--pastel-blue);">
+            <h2 style="color: #4b7767;">wishes for You ✉️</h2>
+            <div class="letter-paper">
+                dear sidd,
+
+                happy birthday to my partner-in-all moods and the absolute best friend anybody could ever dream of having! 
+
+                happiest birthday to you, i wish you many years,and i'm always there for you. We've shared so many laughs, silly jokes, and unforgettable moments, and I wouldn't trade our bond for anything in the world. 
+
+                thank you for being the person who always understands me, cheers me up, and stays by my side. I hope this interactive surprise page brings a huge smile to your face today! May your year ahead be full of endless joy, love, cupcakes, and music.
+
+                have an amazing day,kalwe! You deserve the world.
+
+                forever your not obediently,
+                baddie ishita ✨
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- DECORATIVE SPARKLES BACKGROUND ---
+        const sparklesContainer = document.getElementById('sparkles');
+        const emojis = ['✨', '🌸', '💖', '🎂', '🎈'];
+        for (let i = 0; i < 30; i++) {
+            const el = document.createElement('div');
+            el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            el.style.position = 'absolute';
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.top = Math.random() * 100 + 'vh';
+            el.style.fontSize = (Math.random() * 1 + 0.8) + 'rem';
+            el.style.opacity = Math.random() * 0.5 + 0.2;
+            sparklesContainer.appendChild(el);
+        }
+
+        // --- GAME 1: CATCH THE CUPCAKES ---
+        const canvas = document.getElementById('cupcake-canvas');
+        const ctx = canvas.getContext('2d');
+        let game1Score = 0;
+        const g1ScoreDisplay = document.getElementById('game1-score');
+
+        let basket = { x: 180, y: 220, w: 50, h: 20 };
+        let items = [];
+        const itemTypes = ['🧁', '🍓', '🎁', '🍬'];
+
+        function spawnItem() {
+            if (Math.random() < 0.04) {
+                items.push({
+                    x: Math.random() * (canvas.width - 20),
+                    y: 0,
+                    speed: Math.random() * 2 + 2,
+                    char: itemTypes[Math.floor(Math.random() * itemTypes.length)]
+                });
+            }
+        }
+
+        function updateGame1() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Draw Basket
+            ctx.font = '30px sans-serif';
+            ctx.fillText('🧺', basket.x, basket.y + 15);
+
+            // Update & Draw falling items
+            for (let i = items.length - 1; i >= 0; i--) {
+                items[i].y += items[i].speed;
+                ctx.fillText(items[i].char, items[i].x, items[i].y);
+
+                // Collision Detection
+                if (items[i].y >= basket.y - 10 && items[i].y <= basket.y + 10 &&
+                    items[i].x >= basket.x - 15 && items[i].x <= basket.x + basket.w) {
+                    game1Score++;
+                    g1ScoreDisplay.textContent = game1Score;
+                    items.splice(i, 1);
+                    continue;
+                }
+
+                // Remove missed items
+                if (items[i].y > canvas.height) {
+                    items.splice(i, 1);
+                }
+            }
+
+            spawnItem();
+            requestAnimationFrame(updateGame1);
+        }
+
+        canvas.addEventListener('mousemove', (e) => {
+            const rect = canvas.getBoundingClientRect();
+            basket.x = (e.clientX - rect.left) - basket.w / 2;
+            if (basket.x < 0) basket.x = 0;
+            if (basket.x > canvas.width - basket.w) basket.x = canvas.width - basket.w;
+        });
+
+        updateGame1();
+
+        // --- GAME 2: WHACK-A-CAT ---
+        const kitties = document.querySelectorAll('.kitty');
+        let game2Score = 0;
+        const g2ScoreDisplay = document.getElementById('game2-score');
+        let lastHole;
+        let timeUp = false;
+
+        function randomTime(min, max) {
+            return Math.round(Math.random() * (max - min) + min);
+        }
+
+        function randomHole(kitties) {
+            const idx = Math.floor(Math.random() * kitties.length);
+            const kitty = kitties[idx];
+            if (kitty === lastHole) {
+                return randomHole(kitties);
+            }
+            lastHole = kitty;
+            return kitty;
+        }
+
+        function popUp() {
+            const time = randomTime(600, 1200);
+            const kitty = randomHole(kitties);
+            kitty.classList.add('up');
+            setTimeout(() => {
+                kitty.classList.remove('up');
+                if (!timeUp) popUp();
+            }, time);
+        }
+
+        function startCatGame() {
+            game2Score = 0;
+            g2ScoreDisplay.textContent = game2Score;
+            timeUp = false;
+            popUp();
+            setTimeout(() => timeUp = true, 15000); // Game lasts 15 seconds
+        }
+
+        kitties.forEach(kitty => kitty.addEventListener('click', function() {
+            if(!this.classList.contains('up')) return; // No cheating!
+            game2Score++;
+            this.classList.remove('up');
+            g2ScoreDisplay.textContent = game2Score;
+        }));
+
+    </script>
+</body>
+</html>
